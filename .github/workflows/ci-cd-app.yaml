@@ -1,8 +1,10 @@
-name: CI/CD Workflow
+name: CI/CD Workflow (old, kubectl)
 
+# Old deploy that switched blue/green Deployments with kubectl. It doesn't match
+# the Argo Rollouts manifests in k8s/ anymore, so it no longer runs on push.
+# ci-cd-argocd.yaml replaces it; delete this file once ArgoCD deploys work.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build-front:
