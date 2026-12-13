@@ -1,23 +1,29 @@
-apiVersion: apps/v1
-kind: Deployment
+
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
   labels:
-    app: task-manager-api-deployment
-  name: task-manager-api-green
+    app: task-manager-api-rollout
+  name: task-manager-api
 spec:
   replicas: 1
+  revisionHistoryLimit: 2
   selector:
     matchLabels:
       app: task-manager-api
-      color: green
+  strategy:
+    blueGreen:
+      activeService: task-manager-api
+      previewService: task-manager-api-preview
+      autoPromotionEnabled: true
+      scaleDownDelaySeconds: 300
   template:
     metadata:
       labels:
         app: task-manager-api
-        color: green
     spec:
       containers:
-        - image: task-manager-api-green
+        - image: task-manager-api
           name: task-manager-api
           ports:
             - name: http
@@ -50,5 +56,3 @@ spec:
                   name: app-configmap
                   key: cors-origin
       restartPolicy: Always
-
-

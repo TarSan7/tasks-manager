@@ -11,4 +11,3 @@ spec:
       targetPort: 8000
   selector:
     app: task-manager-api
-    color: blue
