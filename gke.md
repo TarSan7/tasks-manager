@@ -1,6 +1,6 @@
-1. GKE Cluster
-![img1.png](gke-img/img1.png)
-2. GKE elements after the deploy (one of the colors for api stays idle until the switch of the versions)
-![img2.png](gke-img/img2.png)
-3. Application opens in the browser
-![img.png](gke-img/img.png)
+1. GKE elements after the deploy (argocd and rollouts for blue/green deployment)
+![img11.png](gke-img/img11.png)
+2. Argocd ui opened
+![img10.png](gke-img/img10.png)
+3. Argocd synced changes
+![img12.png](gke-img/img12.png)
