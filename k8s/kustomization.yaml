@@ -14,7 +14,7 @@ namespace: task-manager
 images:
 - name: task-manager-api
   newName: a70524dcbe61/task-manager-api
-  newTag: 19a0ae106ad6d2d5a4bf10b4f9170ff1dff01aba
+  newTag: ae652c666e97f3f3095c6f20c1aa5f327582d52b
 - name: task-manager-front
   newName: a70524dcbe61/task-manager-front
-  newTag: 19a0ae106ad6d2d5a4bf10b4f9170ff1dff01aba
+  newTag: ae652c666e97f3f3095c6f20c1aa5f327582d52b
