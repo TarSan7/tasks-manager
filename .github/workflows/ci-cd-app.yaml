@@ -97,7 +97,7 @@ jobs:
     concurrency: deploy
 
     env:
-      GKE_CLUSTER: test-cluster
+      GKE_CLUSTER: task-manager
       GKE_REGION: us-east4
 
     steps:
