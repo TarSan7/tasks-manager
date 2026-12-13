@@ -1,0 +1,12 @@
+.idea/
+.venv/
+.claude/
+__pycache__/
+.pytest_cache/
+.env
+node_modules/
+dist/
+.DS_Store
+
+# database operation logs (contain your data)
+logs/

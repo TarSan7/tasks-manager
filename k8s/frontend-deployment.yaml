@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: task-manager-front-deployment
+  name: task-manager-front
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: task-manager-front
+  template:
+    metadata:
+      labels:
+        app: task-manager-front
+    spec:
+      containers:
+        - image: task-manager-front
+          name: task-manager-front
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 10
+      restartPolicy: Always
+

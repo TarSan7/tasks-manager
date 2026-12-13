@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: task-manager-api-deployment
+  name: task-manager-api-green
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: task-manager-api
+      color: green
+  template:
+    metadata:
+      labels:
+        app: task-manager-api
+        color: green
+    spec:
+      containers:
+        - image: task-manager-api-green
+          name: task-manager-api
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          env:
+            - name: MONGO_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-configmap
+                  key: mongo-url
+            - name: CORS_ORIGINS
+              valueFrom:
+                configMapKeyRef:
+                  name: app-configmap
+                  key: cors-origin
+      restartPolicy: Always
+
+

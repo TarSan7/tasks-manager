@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - blue/backend-deployment.yaml
+  - green/backend-deployment.yaml
+  - frontend-deployment.yaml
+  - backend-service.yaml
+  - frontend-service.yaml
+  - configmap.yaml
+  - db-service.yaml
+  - db-statefulset.yaml
+  - ingress.yaml
+namespace: task-manager
+images:
+  - name: task-manager-api-blue
+    newName: "a70524dcbe61/task-manager-api"
+    newTag: latest
+  - name: task-manager-api-green
+    newName: "a70524dcbe61/task-manager-api"
+    newTag: latest
+  - name: task-manager-front
+    newName: "a70524dcbe61/task-manager-front"
+    newTag: latest
